@@ -220,6 +220,7 @@ Each finding has an ID that later phases refer to. WCAG references use WCAG 2.2 
 | CODE-06 | The content model mixes UI strings with entities, duplicates interfaces across EN and ES, uses non-semantic IDs in URLs (`proj-1`, `proj-2`, `proj-5`), and uses `placeholderText` as alt text. |
 | CODE-07 | `vanta@0.5.24` is unmaintained and targets old three.js APIs (paired here with `three@0.184`). |
 | CODE-08 | `clsx` and `tailwind-merge` are used only by the unused `cn.ts`. |
+| CODE-09 | **Without WebGL the whole site is blank.** `VantaBackground` calls `NET()` with no error handling and there is no error boundary, so a failed WebGL context unmounts the entire app. Found in Phase 0; see `docs/baseline/BASELINE.md` §7.1. Resolved by D-04 in Phase 3. |
 
 ### 2.5 SEO and metadata
 
