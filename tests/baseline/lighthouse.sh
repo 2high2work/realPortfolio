@@ -23,7 +23,7 @@ CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executa
 export CHROME_PATH
 
 npm run build >/dev/null
-npx vite preview --port "$PORT" --strictPort >/dev/null 2>&1 &
+./node_modules/.bin/vite preview --port "$PORT" --strictPort >/dev/null 2>&1 &
 SERVER_PID=$!
 trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
 
