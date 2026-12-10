@@ -163,7 +163,7 @@ axe and Lighthouse together flag only 3 rules. The plan's audit (§2.1) lists 20
 
 Reproduced with Playwright: a normal launch renders the page; a launch with `--disable-3d-apis` leaves `#root` with 0 children and logs the uncaught error. Evidence: `no-webgl/home-mobile.report.html`.
 
-Phase 3 removes Vanta (D-04), which removes the problem. Until then, a guard (try/catch around `NET()`) would keep the site usable for these visitors. It is not applied in Phase 0 and needs owner approval.
+Phase 3 removes Vanta (D-04), which removes the problem. A guard (try/catch around `NET()`) was offered as an interim fix; the owner decided on 2026-12-10 not to apply it, because the background is going away.
 
 ### 7.2 Smaller observations
 

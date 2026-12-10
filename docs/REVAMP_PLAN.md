@@ -27,7 +27,7 @@ Update this table at the start and end of every phase.
 
 | Phase | Status | Branch | PR | Owner sign-off (date) | Notes |
 |---|---|---|---|---|---|
-| 0 Baseline and housekeeping | Awaiting owner review | `revamp/phase-0-baseline` | [#2](https://github.com/2high2work/realPortfolio/pull/2) | | Started and completed 2026-12-10. Node 24.x confirmed; hotfix 0.5 approved; D-09 answered. Gate: 30/30 screenshots pixel-identical. New finding CODE-09 (blank page without WebGL); guard hotfix awaits owner decision. |
+| 0 Baseline and housekeeping | Done | `revamp/phase-0-baseline` | [#2](https://github.com/2high2work/realPortfolio/pull/2) | 2026-12-10 | Node 24.x confirmed; hotfix 0.5 approved; D-01 and D-09 decided. Gate: 30/30 screenshots pixel-identical. CODE-09 (blank page without WebGL) left unfixed by owner decision: Vanta goes in Phase 3. The owner merges PR #2. |
 | 1 Style sheet | Not started | | | | |
 | 2 Content revamp | Not started | | | | |
 | 3 Visual revamp | Not started | | | | |
@@ -220,7 +220,7 @@ Each finding has an ID that later phases refer to. WCAG references use WCAG 2.2 
 | CODE-06 | The content model mixes UI strings with entities, duplicates interfaces across EN and ES, uses non-semantic IDs in URLs (`proj-1`, `proj-2`, `proj-5`), and uses `placeholderText` as alt text. |
 | CODE-07 | `vanta@0.5.24` is unmaintained and targets old three.js APIs (paired here with `three@0.184`). |
 | CODE-08 | `clsx` and `tailwind-merge` are used only by the unused `cn.ts`. |
-| CODE-09 | **Without WebGL the whole site is blank.** `VantaBackground` calls `NET()` with no error handling and there is no error boundary, so a failed WebGL context unmounts the entire app. Found in Phase 0; see `docs/baseline/BASELINE.md` §7.1. Resolved by D-04 in Phase 3. |
+| CODE-09 | **Without WebGL the whole site is blank.** `VantaBackground` calls `NET()` with no error handling and there is no error boundary, so a failed WebGL context unmounts the entire app. Found in Phase 0; see `docs/baseline/BASELINE.md` §7.1. Owner decision 2026-12-10: no interim fix; resolved by D-04 in Phase 3. |
 
 ### 2.5 SEO and metadata
 
@@ -234,7 +234,7 @@ Each finding has an ID that later phases refer to. WCAG references use WCAG 2.2 
 | ID | Finding |
 |---|---|
 | CONTENT-01 | Flavour and stylised strings remain: numbered navigation ("01 // HOME"); "//" separators (subtitle, labels, and `// {tagline}` at `src/App.tsx:589`); underscore titles; `[+]` (`src/App.tsx:478`) and `>` (`src/App.tsx:612`) bullets; "SECRET ACCESS GRANTED / THE TOWER"; "Designed and developed by 2.2"; the "ABOUT THIS SITE" and "NAVIGATION" filler boxes; the "ENGINEERING PRINCIPLES" platitudes; "CORE PROFILE" pseudo-stats; interaction instructions ("Click a card…"). |
-| CONTENT-02 | The owner is presented under the pseudonym "2.2" (decision D-01). |
+| CONTENT-02 | The owner is presented under the pseudonym "2.2" (decision D-01). Resolved by D-01: use "2High2Work". |
 | CONTENT-03 | Claims have drifted between versions. Earlier copy said Night of Wolves' programming was done by the studio's lead developer, while the current copy and the "FOUNDER // LEAD DEVELOPER" label imply otherwise. The Gooblin site went from "built quickly, earlier stage" to "optimized static asset delivery". **Every claim needs owner verification.** |
 | CONTENT-04 | The Spanish copy uses the gendered "Bienvenido" and mixes registers. |
 | CONTENT-05 | Alt texts are placeholders ("Night of Wolves Screenshot"). |
@@ -278,7 +278,7 @@ The agent applies the default unless the owner overrides it. Decisions marked **
 
 | ID | Decision | Options | Default / recommendation | Blocks | Status |
 |---|---|---|---|---|---|
-| D-01 | Public identity | (a) real full name as the primary identity, with "2High2Work" kept as the label for independent releases; (b) "2High2Work" brand only; (c) both, equally weighted | **Owner must decide.** Recommendation: (a). In every case, drop the "2.2" pseudonym. | Phase 1 (logo), Phase 2 | Open |
+| D-01 | Public identity | (a) real full name as the primary identity, with "2High2Work" kept as the label for independent releases; (b) "2High2Work" brand only; (c) both, equally weighted | **Decided 2026-12-10: "2High2Work" is both the owner's public name and their brand.** The real full name is not used. The owner works at **Gooblin Studio**, which is the larger brand: present 2High2Work as a Gooblin Studio team member (exact role: Appendix G, question 3) and name the studio as the organisation on its projects. Do not use Gooblin Studio's logo or visual identity unless the owner supplies it and approves its use. The "2.2" pseudonym is retired. | Phase 1 (logo), Phase 2 | Decided |
 | D-02 | Information architecture | Home, Projects (+ detail), About, Contact (+ sent), Privacy, Accessibility, Site map, 404. Should About include **Experience** and **Skills**? | Include Experience (facts only) and Skills (grouped plain lists, **no** self-rated levels such as "VERY ADVANCED") | Phase 2 | Open |
 | D-03 | Projects shown | The current three, or also restore VanLifeRentals and Shopify Academy (removed in `565dc65`) | The current three. Restore others only if the owner asks. | Phase 2 | Open |
 | D-04 | Animated background | Remove; or replace it with a static decorative pattern | **Remove.** As implemented it fails WCAG 2.2.2 (A) and costs most of the JS. | Phase 1, 3 | Default |
@@ -371,7 +371,7 @@ coverage
 
 ### 6.1 Inputs
 
-D-01 (identity) is required before designing the logo. Apply D-04, D-07 and D-12 as defaults.
+D-01 (identity) is required before designing the logo (decided 2026-12-10: "2High2Work"). Apply D-04, D-07 and D-12 as defaults.
 
 ### 6.2 Deliverables
 
@@ -430,7 +430,7 @@ Rules: a token is never renamed without a guide version bump. Code outside `toke
 
 ### 6.5 Logo system
 
-- **Assets:** a horizontal wordmark, a square monogram, and a favicon. The wordmark's text depends on D-01.
+- **Assets:** a horizontal wordmark, a square monogram, and a favicon. Per D-01 the wordmark reads "2High2Work".
 - **Construction:** integer `viewBox`, built on a stated grid. All text is **converted to outlined paths** (`scripts/build-logo.mjs`, using opentype.js and the chosen OFL font). The files contain no `<text>`, `<image>`, raster data, gradients, filters or strokes: filled shapes only, in a single colour.
 - **Colourways:** `#F2F2F2` on dark backgrounds and `#111111` on light backgrounds. The inline (header) variant uses `currentColor`. No other colours.
 - **Clear space:** at least 1X on every side, where X is the cap height of the wordmark. Show it as a diagram in the guide.
@@ -587,7 +587,7 @@ Calibration examples (tone only; the facts must come from the owner):
 | `01 // HOME` | Home | Inicio |
 | `NIGHT_OF_WOLVES` | Night of Wolves | Night of Wolves |
 | `PROGRAMMER // GAMEDEV // QA AUTOMATION` | QA automation, web and game development | Automatización de QA, desarrollo web y de videojuegos |
-| `Welcome to 2High2Work — personal portfolio, development archive, and creative outlet of 2.2.` | *(deleted; the h1 is the owner's name and the lede is a one-sentence factual role statement)* | *(eliminado)* |
+| `Welcome to 2High2Work — personal portfolio, development archive, and creative outlet of 2.2.` | *(deleted; the h1 is "2High2Work" (D-01) and the lede is a one-sentence factual role statement)* | *(eliminado)* |
 | `SEND MESSAGE` | Send message | Enviar mensaje |
 | `Message sent successfully. Thank you for reaching out!` | Your message has been sent. | Tu mensaje se ha enviado. |
 | `OPEN LIVE PROJECT` | Night of Wolves on Steam | Night of Wolves en Steam |
@@ -1056,7 +1056,7 @@ The agent cannot run screen readers. The owner or a human tester runs this proto
 | Group / key | Action |
 |---|---|
 | `NAV_ITEMS[*].label` | Rewrite: "Projects", "About", "Contact" (Home is reached through the wordmark). No numbering, no `//`. |
-| `HEADER_TEXT.siteName` | Per D-01 |
+| `HEADER_TEXT.siteName` | "2High2Work" (D-01) |
 | `HEADER_TEXT.siteSubtitle` | Rewrite as a factual role line, in sentence case |
 | `HEADER_TEXT.footerTitle`, `footerCredit` | Delete; the footer becomes `© {year} {name}` plus links |
 | `HEADER_TEXT.skipToMain` | Keep ("Skip to main content" / "Saltar al contenido principal") |
@@ -1212,9 +1212,9 @@ In Phase 0 the project is still Vite: `typecheck` = `tsc --noEmit -p .`, and `bu
 
 ## Appendix G: Owner questionnaire (send at the start of Phase 2; D-01 and D-09 earlier)
 
-1. **Identity (D-01):** what name should appear as the site's main identity? Should "2High2Work" appear, and how? Confirm that "2.2" is retired.
-2. **Domain (D-09):** what is the production domain? Is the Vercel project already connected to it?
-3. **Headline:** in one sentence, what is your current professional role?
+1. **Identity (D-01):** *answered 2026-12-10:* "2High2Work" is both name and brand; the owner is a Gooblin Studio team member; "2.2" is retired.
+2. **Domain (D-09):** *answered 2026-12-10:* `https://www.2high2.work`, connected to the Vercel project.
+3. **Headline:** in one sentence, what is your current professional role at Gooblin Studio (job title and what you work on)?
 4. **Experience (D-02):** for each role: title, organisation, start and end month/year, location (or "remote"), 2–4 verifiable highlights. (Candidate facts exist in `git show 3c39847:src/data/portfolioDataEN.ts`; confirm or correct each one.)
 5. **Night of Wolves:** your exact role, and what you did yourself versus the team; the current status; the release date if any; the Steam URL; whether you may share screenshots. A cover image ≥ 1600 px wide is needed.
 6. **Gooblin Studio website:** the year built, the actual stack, your role, and whether the site is still live. A cover image is needed.
