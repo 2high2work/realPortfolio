@@ -27,7 +27,7 @@ Update this table at the start and end of every phase.
 
 | Phase | Status | Branch | PR | Owner sign-off (date) | Notes |
 |---|---|---|---|---|---|
-| 0 Baseline and housekeeping | Not started | | | | |
+| 0 Baseline and housekeeping | In progress | `revamp/phase-0-baseline` | | | Started 2026-12-10. Node 24.x confirmed; hotfix 0.5 approved; D-09 answered. |
 | 1 Style sheet | Not started | | | | |
 | 2 Content revamp | Not started | | | | |
 | 3 Visual revamp | Not started | | | | |
@@ -69,7 +69,7 @@ Allowed status values: `Not started`, `In progress`, `Awaiting owner review`, `D
 
 ### 1.1 What the site is
 
-A personal portfolio for the owner. Its public brand is "2High2Work" (GitHub org `2high2work`, repo `realPortfolio`). It presents game development (Unity/C#), web development and QA automation work, in English and Spanish. It is deployed on **Vercel**. This is inferred from the `@vercel/analytics` dependency and the Vercel Function signature in `api/contact.ts`; there is no `vercel.json`. Confirm hosting in Phase 0.
+A personal portfolio for the owner. Its public brand is "2High2Work" (GitHub org `2high2work`, repo `realPortfolio`). It presents game development (Unity/C#), web development and QA automation work, in English and Spanish. It is deployed on **Vercel**. This is inferred from the `@vercel/analytics` dependency and the Vercel Function signature in `api/contact.ts`; there is no `vercel.json`. Confirmed in Phase 0 (2026-12-10): Vercel deploys every push to `main` to Production; the public URL is `https://www.2high2.work` (behind Cloudflare).
 
 ### 1.2 Current stack
 
@@ -285,7 +285,7 @@ The agent applies the default unless the owner overrides it. Decisions marked **
 | D-06 | Server | Vercel only (delete `server.js`, Express, dotenv); or keep a Node server | Vercel only | Phase 4A | Default |
 | D-07 | Typeface | Atkinson Hyperlegible Next (body and headings) plus Atkinson Hyperlegible Mono (code and technology labels), self-hosted from Fontsource; or the system font stack (zero bytes) | Atkinson Hyperlegible Next + Mono. The Braille Institute designed them for legibility, they are OFL-licensed, and the Mono cut keeps a nod to the current monospace identity. | Phase 1 | Default |
 | D-08 | Portraits | 0, 1 or several portraits, and on which pages | One portrait, on About only. The owner supplies the photo and approves its alt text. | Phase 2 | Open |
-| D-09 | Production domain | — | **Owner must decide.** It is needed for canonical, `og:url`, `hreflang`, the sitemap and `astro.config` `site`. | Phase 3 | Open |
+| D-09 | Production domain | — | **Decided 2026-12-10: `https://www.2high2.work`.** The apex `2high2.work` and `real-portfolio-delta.vercel.app` both 308-redirect to it; Cloudflare sits in front of Vercel. Use it for canonical, `og:url`, `hreflang`, the sitemap and `astro.config` `site`. | Phase 3 | Decided |
 | D-10 | Styling approach | Plain CSS with custom properties, Astro scoped styles and Stylelint enforcement; or keep Tailwind v4 with its theme reset to the tokens | Plain CSS + Stylelint. Tailwind's arbitrary values (`text-[10px]`) are how the current inconsistencies crept in. | Phase 3 | Default |
 | D-11 | Analytics | Keep Vercel Web Analytics (cookieless, same-origin) and disclose it on the privacy page; or remove it | Keep and disclose | Phase 3 | Default |
 | D-12 | Colour themes | Light and dark via `prefers-color-scheme` with no toggle; or add a manual toggle | Both themes, no toggle | Phase 1 | Default |
