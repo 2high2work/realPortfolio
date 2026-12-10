@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* Keep documentation and baseline reports out of Tailwind class detection. */
+@source not "../docs";
