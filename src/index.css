@@ -1,4 +1,4 @@
-@import "tailwindcss";
-
-/* Keep documentation and baseline reports out of Tailwind class detection. */
-@source not "../docs";
+/* Only scan the application for class names; docs, tests and config files must not add CSS. */
+@import "tailwindcss" source(none);
+@source "../src";
+@source "../index.html";

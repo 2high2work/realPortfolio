@@ -65,9 +65,9 @@ Baseline URLs: `/`, `/#projects`, `/#projects/proj-1`, `/#about`, `/#contact`. V
 |---|---|---|
 | `565dc65`, as measured in the plan (§1.6) | 1,016.54 kB | 275.04 kB |
 | Before cleanup, with `docs/REVAMP_PLAN.md` in the repository | 1,017.88 kB | 275.20 kB |
-| **After Phase 0 cleanup** | **1,014.21 kB** | **274.43 kB** |
+| **After Phase 0 cleanup** | **1,014.14 kB** | **274.41 kB** |
 
-The middle row is larger because Tailwind v4 scans every file that is not git-ignored for class names, including Markdown and reports in `docs/`. Phase 0 added `@source not "../docs";` to `src/index.css`, so documentation no longer changes the CSS.
+The middle row is larger because Tailwind v4 scans every file that is not git-ignored for class names, including Markdown, reports and YAML. Phase 0 changed `src/index.css` to `@import "tailwindcss" source(none);` with explicit `@source` entries for `src/` and `index.html`, so documentation, tests and configuration no longer change the CSS.
 
 ### Images (`public/images`, after deleting `founder-glitch.webp`)
 
@@ -172,7 +172,7 @@ Phase 3 removes Vanta (D-04), which removes the problem. Until then, a guard (tr
 
 ## 8. No-visible-change gate (Phase 0 exit criterion)
 
-After the cleanup (tasks 0.3 to 0.5 plus the Tailwind source exclusion), the capture was repeated into `after-cleanup/`:
+After the cleanup (tasks 0.3 to 0.5 plus the explicit Tailwind sources), the capture was repeated into `after-cleanup/`:
 
 ```
 $ node tests/baseline/compare.mjs docs/baseline docs/baseline/after-cleanup
