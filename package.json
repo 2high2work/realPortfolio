@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "npm run build && node server.js",
-    "serve": "node server.js"
+    "serve": "node server.js",
+    "typecheck": "tsc --noEmit -p .",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -24,12 +27,16 @@
     "vanta": "^0.5.24"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "4.1.17",
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@types/three": "^0.184.1",
     "@vitejs/plugin-react": "5.1.1",
+    "html-validate": "^11.28.0",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
     "vite": "7.3.2",
