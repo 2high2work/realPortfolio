@@ -55,7 +55,6 @@ app.post('/api/contact', async (req, res) => {
       replyTo: email,
       subject: `Portfolio inquiry from ${name}`,
       text: `New message from ${name} <${email}>:\n\n${message}`,
-      html: `<p><strong>New message from ${name} &lt;${email}&gt;:</strong></p><p>${message.replace(/\n/g, '<br>')}</p>`,
     };
 
     await transporter.sendMail(mailOptions);

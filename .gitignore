@@ -1,3 +1,15 @@
-node_modules
-.env
 dist
+.vercel
+.astro
+.env
+.env.*
+!.env.example
+node_modules
+test-results
+playwright-report
+.lighthouseci
+coverage
+.DS_Store
+
+# Lighthouse JSON is large; the committed .report.html embeds the same result
+docs/baseline/**/*.report.json

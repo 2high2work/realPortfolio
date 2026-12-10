@@ -50,7 +50,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       replyTo: email,
       subject: `Portfolio inquiry from ${name}`,
       text: `New message from ${name} <${email}>:\n\n${message}`,
-      html: `<p><strong>New message from ${name} &lt;${email}&gt;:</strong></p><p>${String(message).replace(/\n/g, '<br>')}</p>`,
     });
 
     res.status(200).json({ message: CONTACT_API_TEXT.emailSent });
