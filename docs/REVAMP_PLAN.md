@@ -27,7 +27,7 @@ Update this table at the start and end of every phase.
 
 | Phase | Status | Branch | PR | Owner sign-off (date) | Notes |
 |---|---|---|---|---|---|
-| 0 Baseline and housekeeping | In progress | `revamp/phase-0-baseline` | | | Started 2026-12-10. Node 24.x confirmed; hotfix 0.5 approved; D-09 answered. |
+| 0 Baseline and housekeeping | Awaiting owner review | `revamp/phase-0-baseline` | [#2](https://github.com/2high2work/realPortfolio/pull/2) | | Started and completed 2026-12-10. Node 24.x confirmed; hotfix 0.5 approved; D-09 answered. Gate: 30/30 screenshots pixel-identical. New finding CODE-09 (blank page without WebGL); guard hotfix awaits owner decision. |
 | 1 Style sheet | Not started | | | | |
 | 2 Content revamp | Not started | | | | |
 | 3 Visual revamp | Not started | | | | |
